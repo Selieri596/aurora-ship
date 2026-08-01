@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《极光》世代飞船 · 3D 探索</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js",
+      "three/addons/": "./vendor/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene-canvas" aria-label="《极光》世代飞船三维模型"></canvas>
+
+    <header id="topbar">
+      <div class="brand">
+        <span class="brand-title">《极光》世代飞船</span>
+        <span class="brand-sub">依据金·斯坦利·罗宾逊同名科幻小说构建</span>
+      </div>
+      <nav id="mode-nav" aria-label="视角模式">
+        <button id="btn-exterior" class="mode-btn active" type="button" aria-pressed="true">外部全景</button>
+        <button id="btn-interior" class="mode-btn" type="button" aria-pressed="false">内部探索</button>
+      </nav>
+    </header>
+
+    <div id="hud">
+      <section id="spec-panel" class="panel" aria-label="飞船技术参数">
+        <h3>极光号 · 技术参数</h3>
+        <ul>
+          <li>结构：斯坦福圆环式世代飞船</li>
+          <li>主轴：长 10 km</li>
+          <li>外环：环A + 环B，各含 12 个生态圈</li>
+          <li>生态圈：圆柱体，直径 1 km × 长 4 km</li>
+          <li>轮辐：每环 6 根 + 内结构环锁定</li>
+          <li>总直径：约 18–20 km</li>
+          <li>人口：约 2,000 人</li>
+          <li>航速：0.1c（约 10% 光速）</li>
+          <li>出发：2545 年，土星轨道</li>
+          <li>目的地：鲸鱼座 τ 星卫星「极光」</li>
+          <li>AI：Ship —— 飞船自身的叙述者</li>
+        </ul>
+        <p class="panel-note">点击任意生态圈圆柱体，可进入其内部。</p>
+      </section>
+
+      <section id="section-panel" class="panel hidden" aria-label="内部区域选择">
+        <h3>内部探索</h3>
+        <div id="section-list" role="list"></div>
+        <p id="section-desc" class="section-desc"></p>
+      </section>
+
+      <div id="mode-hint">左键拖动旋转 · 滚轮缩放 · 右键平移</div>
+      <div id="labels-layer" aria-hidden="true"></div>
+      <div id="tooltip" class="hidden" role="tooltip"></div>
+
+      <div id="intro-card">
+        <h2>航向鲸鱼座 τ</h2>
+        <p>2545 年，两艘世代飞船离开土星轨道，向 11.9 光年外的鲸鱼座 τ 星进发；其中一艘在出发后第 68 年失联。幸存下来的这艘飞船载着约两千人与二十四个生态圈，世代更迭，驶向卫星「极光」。</p>
+        <p class="intro-hint">飞船本身便是叙述者 AI「Ship」——现在，你可以走进它的内部。</p>
+        <button id="btn-begin" class="mode-btn" type="button">进入飞船</button>
+      </div>
+
+      <div id="loading">
+        <div class="spinner" aria-hidden="true"></div>
+        <span>正在构建极光号…</span>
+      </div>
+
+      <div id="error-card" class="hidden">
+        <h2>无法启动 3D 场景</h2>
+        <p>当前浏览器不支持 WebGL，或硬件加速被关闭。请更换浏览器或开启硬件加速后重试。</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
